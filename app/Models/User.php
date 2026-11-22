@@ -16,7 +16,7 @@ use Illuminate\Notifications\Notifiable;
 class User extends Authenticatable
 {
     use HasFactory, Notifiable;
-    protected $fillable = ['displayname', 'username', 'password'];
+    protected $fillable = ['displayname', 'username', 'password', 'bio'];
     protected $hidden = ['password','remember_token'];
 
     public function tasks(): HasMany

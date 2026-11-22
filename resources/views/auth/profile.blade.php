@@ -104,6 +104,24 @@
                             </p>
                         @enderror
                     </div>
+
+                    <div>
+                        <label for="bio"
+                            class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+                            Bio
+                        </label>
+                        <div class="relative">
+                            <textarea id="bio" name="bio" rows="3" maxlength="300"
+                                placeholder="Tell us something about yourself..."
+                                class="w-full bg-slate-950/80 border-2 border-slate-700/90 rounded-xl p-3 text-sm sm:text-base text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30 transition-all duration-200 ease-out resize-y">{{ old('bio', auth()->user()->bio) }}</textarea>
+                        </div>
+                        @error('bio')
+                            <p class="flex items-center gap-1.5 text-rose-400 text-xs sm:text-sm font-medium mt-1.5">
+                                <x-lucide-alert-circle class="h-4 w-4 shrink-0" />
+                                <span>{{ $message }}</span>
+                            </p>
+                        @enderror
+                    </div>
                 </div>
 
                 <div class="bg-slate-950/50 border border-slate-800/90 rounded-2xl p-3.5 sm:p-4">

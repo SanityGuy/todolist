@@ -20,12 +20,14 @@ class AuthController extends Controller
             'displayname' => 'required|string|max:50',
             'username' => 'required|string|min:3|max:30|alpha_dash|unique:users,username',
             'password' => 'required|string|min:8|confirmed',
+            'bio' => 'nullable|string|max:300',
         ]);
 
         $user = User::create([
             'displayname' => $validated['displayname'],
             'username' => $validated['username'],
             'password' => Hash::make($validated['password']),
+            'bio' => $validated['bio'] ?? null,
         ]);
 
         Auth::login($user);
@@ -79,14 +81,16 @@ class AuthController extends Controller
         $validated = $request->validate([
             'displayname' => 'required|string|max:50',
             'username' => 'required|string|min:3|max:30|alpha_dash|unique:users,username,' . $user->id,
-            'password' => 'nullable|string|min:8|confirmed',
+            'bio' => 'nullable|string|max:300',
+            'password' => 'nullable|required_with:password_confirmation|string|min:8|confirmed',
             'current_password' => 'required_with:password|current_password',
         ]);
 
         $user->displayname = $validated['displayname'];
         $user->username = $validated['username'];
+        $user->bio = $validated['bio'] ?? null;
 
-        if (!empty($validated['password'])) {
+        if ($request->filled('password')) {
             $user->password = Hash::make($validated['password']);
         }
 

@@ -13,6 +13,7 @@ return new class extends Migration
             $table->string('displayname');
             $table->string('username')->unique();
             $table->string('password');
+            $table->string('bio')->nullable();
             $table->rememberToken();
             $table->timestamps();
         });
