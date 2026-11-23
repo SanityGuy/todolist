@@ -164,8 +164,7 @@
                                             {{ $task->title }}
                                         </span>
                                         @if ($task->notes)
-                                            <p
-                                                class="text-xs sm:text-sm text-slate-400 mt-1 whitespace-pre-wrap break-words leading-relaxed">
+                                            <p class="text-xs sm:text-sm text-slate-400 mt-1 font-mono tracking-tight">
                                                 {{ $task->notes }}
                                             </p>
                                         @endif
