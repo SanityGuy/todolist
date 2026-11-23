@@ -6,6 +6,7 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rule;
 
 class AuthController extends Controller
 {
@@ -78,13 +79,18 @@ class AuthController extends Controller
     {
         $user = $request->user();
 
-        $validated = $request->validate([
+        $rules = [
             'displayname' => 'required|string|max:50',
             'username' => 'required|string|min:3|max:30|alpha_dash|unique:users,username,' . $user->id,
             'bio' => 'nullable|string|max:300',
-            'password' => 'nullable|required_with:password_confirmation|string|min:8|confirmed',
-            'current_password' => 'required_with:password|current_password',
-        ]);
+        ];
+
+        if ($request->filled('password')) {
+            $rules['password'] = 'required|string|min:8|confirmed';
+            $rules['current_password'] = 'required|current_password';
+        }
+
+        $validated = $request->validate($rules);
 
         $user->displayname = $validated['displayname'];
         $user->username = $validated['username'];

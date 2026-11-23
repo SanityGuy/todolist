@@ -22,25 +22,37 @@
             class="bg-slate-900/90 border border-slate-800/90 rounded-2xl shadow-2xl shadow-black/40 overflow-hidden p-5 sm:p-7">
 
             <header class="flex items-start justify-between gap-4 pb-6 mb-6 border-b border-slate-800">
-                <div class="min-w-0">
+                <div class="min-w-0 flex-1">
                     <h1 class="text-2xl font-bold tracking-tight text-slate-100">
                         To-Do List
                     </h1>
-                    <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5 mt-1.5 text-xs sm:text-sm text-slate-400">
-                        @if (auth()->user()->tasks()->exists())
-                            <p id="task-counter">
-                                <span data-completed-count class="font-semibold text-slate-200">{{ $completedCount }}</span>
-                                of <span data-total-count class="font-semibold text-slate-200">{{ $totalCount }}</span>
-                                completed
-                            </p>
-                            <span class="text-slate-700" aria-hidden="true">•</span>
-                        @endif
-                        <a href="{{ route('profile') }}"
-                            class="inline-flex items-center gap-1.5 text-indigo-400 hover:text-indigo-300 font-medium transition-colors">
-                            <x-lucide-user class="h-3.5 w-3.5 shrink-0" />
+
+                    @if (auth()->user()->tasks()->exists())
+                        <p id="task-counter" class="text-xs sm:text-sm text-slate-400 mt-1">
+                            <span data-completed-count class="font-semibold text-slate-200">{{ $completedCount }}</span>
+                            of <span data-total-count class="font-semibold text-slate-200">{{ $totalCount }}</span>
+                            completed
+                        </p>
+                    @endif
+
+                    <a href="{{ route('profile') }}"
+                        class="group mt-3 flex flex-col items-start gap-1.5 max-w-full bg-slate-950/60 hover:bg-slate-800/80 border border-slate-800 hover:border-slate-700 rounded-xl p-3 text-left transition-all duration-200">
+                        <span
+                            class="inline-flex items-center gap-1.5 min-w-0 max-w-full text-sm font-semibold text-indigo-400 group-hover:text-indigo-300 transition-colors">
+                            <x-lucide-user class="h-4 w-4 shrink-0 text-indigo-400/90" />
                             <span class="truncate">{{ auth()->user()->displayname }}</span>
-                        </a>
-                    </div>
+                        </span>
+
+                        @if (filled(auth()->user()->bio))
+                            <span
+                                class="flex items-start gap-1.5 min-w-0 max-w-full text-xs text-slate-400 group-hover:text-slate-300 transition-colors">
+                                <x-lucide-id-card class="h-4 w-4 shrink-0 text-slate-500 mt-0.5" />
+                                <span class="line-clamp-2 break-words leading-relaxed">
+                                    {{ auth()->user()->bio }}
+                                </span>
+                            </span>
+                        @endif
+                    </a>
                 </div>
 
                 <form action="{{ route('logout') }}" method="POST" class="shrink-0">
@@ -84,25 +96,31 @@
             @endif
 
             <form action="{{ route('tasks.store') }}" method="POST"
-                class="bg-slate-950/50 border border-slate-800/90 rounded-2xl p-3.5 sm:p-4 space-y-3 mb-6">
+                class="bg-slate-950/50 border border-slate-800/90 rounded-2xl p-3.5 sm:p-4 space-y-3.5 mb-6">
                 @csrf
 
-                <div class="flex items-center gap-2.5">
-                    <input type="text" name="title" value="{{ old('title') }}" placeholder="What needs to be done?"
-                        required
-                        class="flex-1 min-w-0 h-11 bg-slate-950/80 rounded-xl border-2 border-slate-700/90 px-4 text-sm sm:text-base text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30 transition-all duration-200 ease-out">
-                    <button type="submit" aria-label="Add task" title="Add task"
-                        class="inline-flex items-center justify-center h-11 w-11 shrink-0 rounded-xl border-2 border-indigo-500/80 hover:border-indigo-500 bg-transparent hover:bg-indigo-500 text-indigo-400 hover:text-slate-950 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 active:scale-95 transition-all duration-200 ease-out cursor-pointer">
-                        <x-lucide-circle-plus class="h-5 w-5" />
-                    </button>
+                <div>
+                    <label for="title"
+                        class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+                        <x-lucide-pencil class="h-3.5 w-3.5 text-slate-500" />
+                        <span>Title</span>
+                    </label>
+                    <div class="flex items-center gap-2.5">
+                        <input id="title" type="text" name="title" value="{{ old('title') }}"
+                            placeholder="What needs to be done?" required
+                            class="flex-1 min-w-0 h-11 bg-slate-950/80 rounded-xl border-2 border-slate-700/90 px-4 text-sm sm:text-base text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30 transition-all duration-200 ease-out">
+                        <button type="submit" aria-label="Add task" title="Add task"
+                            class="inline-flex items-center justify-center h-11 w-11 shrink-0 rounded-xl border-2 border-indigo-500/80 hover:border-indigo-500 bg-transparent hover:bg-indigo-500 text-indigo-400 hover:text-slate-950 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 active:scale-95 transition-all duration-200 ease-out cursor-pointer">
+                            <x-lucide-circle-plus class="h-5 w-5" />
+                        </button>
+                    </div>
+                    @error('title')
+                        <p class="flex items-center gap-1.5 text-rose-400 text-xs sm:text-sm font-medium mt-1.5">
+                            <x-lucide-alert-circle class="h-4 w-4 shrink-0" />
+                            <span>{{ $message }}</span>
+                        </p>
+                    @enderror
                 </div>
-
-                @error('title')
-                    <p class="flex items-center gap-1.5 text-rose-400 text-xs sm:text-sm font-medium">
-                        <x-lucide-alert-circle class="h-4 w-4 shrink-0" />
-                        <span>{{ $message }}</span>
-                    </p>
-                @enderror
 
                 <div>
                     <label for="notes"
@@ -144,12 +162,13 @@
                                         <span data-check-label
                                             class="block truncate font-medium tracking-tight transition-colors duration-300 ease-out {{ $task->is_completed ? 'line-through text-slate-400' : 'text-slate-100' }}">
                                             {{ $task->title }}
-                                            @if ($task->notes)
-                                                <p class="text-xs sm:text-sm text-slate-400 mt-1 break-words leading-relaxed">
-                                                    {{ $task->notes }}
-                                                </p>
-                                            @endif
                                         </span>
+                                        @if ($task->notes)
+                                            <p
+                                                class="text-xs sm:text-sm text-slate-400 mt-1 whitespace-pre-wrap break-words leading-relaxed">
+                                                {{ $task->notes }}
+                                            </p>
+                                        @endif
                                     </div>
                                 </button>
                             </form>
