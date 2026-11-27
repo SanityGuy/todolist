@@ -16,19 +16,26 @@
         <div
             class="bg-slate-900/90 border border-slate-800/90 rounded-2xl shadow-2xl shadow-black/40 overflow-hidden p-5 sm:p-7">
 
-            <header class="pb-4 mb-6 border-b border-slate-800">
-                @if (auth()->check() && auth()->id() === $user->id)
-                    <div class="flex-row gap-2 mb-5 border-b border-slate-800">
-                        <p
-                            class="rounded-xl text-sm font-medium text-indigo-500 hover:text-indigo-600 p-2 px-3 max-w-fit cursor-default transition duration-300 ease">
-                            My Public Profile
-                        </p>
-                    </div>
-                @endif
+            @if (auth()->check() && auth()->id() === $user->id)
+                <div class="flex items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-800">
+                    <span
+                        class="inline-flex items-center gap-1.5 rounded-lg bg-indigo-500/10 border border-indigo-500/20 px-2.5 py-1 text-xs font-semibold text-indigo-400 cursor-default">
+                        <x-lucide-eye class="w-3.5 h-3.5 shrink-0" />
+                        <span>My Public Profile</span>
+                    </span>
+                    <a href="{{ url('/') }}"
+                        class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-400 hover:text-indigo-400 transition-colors duration-200">
+                        <x-lucide-arrow-left class="w-3.5 h-3.5 shrink-0" />
+                        <span>Back to tasks</span>
+                    </a>
+                </div>
+            @endif
+
+            <header>
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div class="flex items-center gap-3.5 min-w-0">
                         <x-lucide-user
-                            class="shrink-0 w-16 h-16 rounded-full p-3 text-slate-300 bg-slate-800 border-2 border-slate-700/80 hover:border-indigo-500 transition-colors duration-300" />
+                            class="shrink-0 w-16 h-16 rounded-full p-3.5 text-slate-300 bg-slate-800 border-2 border-slate-700/80 hover:border-indigo-500 transition-colors duration-300" />
                         <div class="min-w-0">
                             <h1 class="text-xl font-bold tracking-tight text-slate-100 truncate">
                                 {{ $user->displayname }}
@@ -40,18 +47,21 @@
                     </div>
 
                     <span
-                        class="self-start sm:self-center shrink-0 text-slate-400 bg-slate-800/80 border border-slate-700/60 px-3 py-1.5 text-xs font-medium rounded-full">
-                        Joined {{ $user->created_at->format('F j, Y') }}
+                        class="self-start sm:self-center shrink-0 inline-flex items-center gap-1.5 text-slate-400 bg-slate-800/80 border border-slate-700/60 px-3 py-1.5 text-xs font-medium rounded-full">
+                        <x-lucide-calendar class="w-3.5 h-3.5 text-slate-500 shrink-0" />
+                        <span>Joined {{ $user->created_at->format('F j, Y') }}</span>
                     </span>
                 </div>
 
-                <p class="mt-4 pt-3 border-t border-slate-800/80 text-sm leading-relaxed text-slate-400">
+                <div class="mt-5 pt-4 border-t border-slate-800/80">
                     @if (filled($user->bio))
-                        {{ $user->bio }}
+                        <p class="text-sm leading-relaxed text-slate-300 whitespace-pre-line">{{ $user->bio }}</p>
                     @else
-                        No bio provided yet.
+                        <p class="text-sm italic text-slate-500">
+                            No bio provided yet.
+                        </p>
                     @endif
-                </p>
+                </div>
             </header>
 
         </div>
