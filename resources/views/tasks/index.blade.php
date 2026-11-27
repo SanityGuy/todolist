@@ -34,25 +34,33 @@
                             completed
                         </p>
                     @endif
-
-                    <a href="{{ route('profile') }}"
+                    <div
                         class="group mt-3 flex flex-col items-start gap-1.5 max-w-full bg-slate-950/60 hover:bg-slate-800/80 border border-slate-800 hover:border-slate-700 rounded-xl p-3 text-left transition-all duration-200">
-                        <span
-                            class="inline-flex items-center gap-1.5 min-w-0 max-w-full text-sm font-semibold text-indigo-400 group-hover:text-indigo-300 transition-colors">
-                            <x-lucide-user class="h-4 w-4 shrink-0 text-indigo-400/90" />
-                            <span class="truncate">{{ auth()->user()->displayname }}</span>
-                        </span>
-
-                        @if (filled(auth()->user()->bio))
+                        <a href="{{ route('profile') }}">
                             <span
-                                class="flex items-start gap-1.5 min-w-0 max-w-full text-xs text-slate-400 group-hover:text-slate-300 transition-colors">
-                                <x-lucide-id-card class="h-4 w-4 shrink-0 text-slate-500 mt-0.5" />
-                                <span class="line-clamp-2 break-words leading-relaxed">
-                                    {{ auth()->user()->bio }}
-                                </span>
+                                class="inline-flex items-center gap-1.5 min-w-0 max-w-full text-sm font-semibold text-indigo-400 group-hover:text-indigo-300 transition-colors">
+                                <x-lucide-user class="h-4 w-4 shrink-0 text-indigo-400/90" />
+                                <span class="truncate">{{ auth()->user()->displayname }}</span>
                             </span>
-                        @endif
-                    </a>
+
+                            @if (filled(auth()->user()->bio))
+                                <span
+                                    class="flex items-start gap-1.5 min-w-0 max-w-full text-xs text-slate-400 group-hover:text-slate-300 transition-colors">
+                                    <x-lucide-id-card class="h-4 w-4 shrink-0 text-slate-500 mt-0.5" />
+                                    <span class="line-clamp-2 break-words leading-relaxed">
+                                        {{ auth()->user()->bio }}
+                                    </span>
+                                </span>
+                            @endif
+                        </a>
+                        <a href="{{ route('profile.public', ['user' => auth()->user()->username]) }}">
+                            <span
+                                class="inline-flex items-center gap-1.5 min-w-0 max-w-full text-sm font-semibold text-indigo-500 hover:text-indigo-300 transition-colors">
+                                <x-lucide-globe class="h-4 w-4 shrink-0 text-indigo-400/90" />
+                                <span class="truncate">View public profile</span>
+                            </span>
+                        </a>
+                    </div>
                 </div>
 
                 <form action="{{ route('logout') }}" method="POST" class="shrink-0">

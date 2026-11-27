@@ -72,7 +72,11 @@ class AuthController extends Controller
 
     public function profile()
     {
-        return view('auth.profile');
+        return view('profile.profile');
+    }
+
+    public function publicProfile(User $user){
+        return view('profile.public', compact('user'));
     }
 
     public function updateProfile(Request $request)
