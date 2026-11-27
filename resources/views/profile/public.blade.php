@@ -25,7 +25,7 @@
                     </span>
                     <a href="{{ url('/') }}"
                         class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-400 hover:text-indigo-400 transition-colors duration-200">
-                        <x-lucide-arrow-left class="w-3.5 h-3.5 shrink-0" />
+                        <x-lucide-arrow-left class="w-3.5 h-3.5 shrink-0" aria-label="Back To Home" />
                         <span>Back to tasks</span>
                     </a>
                 </div>
@@ -35,7 +35,8 @@
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div class="flex items-center gap-3.5 min-w-0">
                         <x-lucide-user
-                            class="shrink-0 w-16 h-16 rounded-full p-3.5 text-slate-300 bg-slate-800 border-2 border-slate-700/80 hover:border-indigo-500 transition-colors duration-300" />
+                            class="shrink-0 w-16 h-16 rounded-full p-3.5 text-slate-300 bg-slate-800 border-2 border-slate-700/80 hover:border-indigo-500 transition-colors duration-300"
+                            aria-label="Profile Picture" />
                         <div class="min-w-0">
                             <h1 class="text-xl font-bold tracking-tight text-slate-100 truncate">
                                 {{ $user->displayname }}
@@ -48,7 +49,7 @@
 
                     <span
                         class="self-start sm:self-center shrink-0 inline-flex items-center gap-1.5 text-slate-400 bg-slate-800/80 border border-slate-700/60 px-3 py-1.5 text-xs font-medium rounded-full">
-                        <x-lucide-calendar class="w-3.5 h-3.5 text-slate-500 shrink-0" />
+                        <x-lucide-calendar class="w-3.5 h-3.5 text-slate-500 shrink-0" aria-label="Join Date" />
                         <span>Joined {{ $user->created_at->format('F j, Y') }}</span>
                     </span>
                 </div>
