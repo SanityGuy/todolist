@@ -75,7 +75,14 @@ class AuthController extends Controller
         return view('profile.profile');
     }
 
-    public function publicProfile(User $user){
+    public function publicProfile(String $username)
+    {
+        $user = User::where('username', $username)->first();
+
+        if (!$user) {
+            return response()->view('errors.profile-not-found', [], 404);
+        }
+
         return view('profile.public', compact('user'));
     }
 

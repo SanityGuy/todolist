@@ -1,9 +1,12 @@
+
 <?php
 
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
+use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
+use Throwable;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -18,4 +21,21 @@ return Application::configure(basePath: dirname(__DIR__))
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );
+
+        $exceptions->render(function (Throwable $e, Request $request) {
+            $code = $e instanceof HttpExceptionInterface
+                ? $e->getStatusCode()
+                : 500;
+
+            return response()->view('errors.generic', [
+                'code' => $code,
+                'message' => match ($code) {
+                    403 => 'You do not have permission to access this page.',
+                    404 => 'The requested page could not be found.',
+                    419 => 'Your session has expired. Please refresh and try again.',
+                    500 => 'Something went wrong on our server.',
+                    default => 'An unexpected error occurred.',
+                },
+            ], $code);
+        });
     })->create();

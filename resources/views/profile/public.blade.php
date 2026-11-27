@@ -45,11 +45,13 @@
                     </span>
                 </div>
 
-                @if ($user->bio)
-                    <p class="mt-4 pt-3 border-t border-slate-800/80 text-sm leading-relaxed text-slate-400">
+                <p class="mt-4 pt-3 border-t border-slate-800/80 text-sm leading-relaxed text-slate-400">
+                    @if (filled($user->bio))
                         {{ $user->bio }}
-                    </p>
-                @endif
+                    @else
+                        No bio provided yet.
+                    @endif
+                </p>
             </header>
 
         </div>
