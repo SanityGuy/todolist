@@ -119,12 +119,20 @@ class AuthController extends Controller
 
     public function updateProfilePicture(Request $request)
     {
-        $request->validate(['profile_picture' => 'required|image|mimes:jpg,jpeg,png,webp|max:2048',]);
+        $request->validate([
+            'profile_picture' => 'required|image|mimes:jpg,jpeg,png,webp|max:2048',
+        ]);
 
         $user = $request->user();
         $oldPicture = $user->profile_picture;
 
         $path = $request->file('profile_picture')->store('profile-pictures', 'public');
+
+        if (!$path) {
+            return back()->withErrors([
+                'profile_picture' => 'Failed to upload profile picture. Please try again.',
+            ]);
+        }
 
         $user->profile_picture = $path;
         $user->save();
@@ -132,6 +140,8 @@ class AuthController extends Controller
         if ($oldPicture) {
             Storage::disk('public')->delete($oldPicture);
         }
+
+        return redirect()->route('profile')->with('success', 'Profile picture updated successfully!');
     }
 
 }
