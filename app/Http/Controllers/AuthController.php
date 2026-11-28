@@ -6,6 +6,7 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 
 class AuthController extends Controller
@@ -115,4 +116,22 @@ class AuthController extends Controller
 
         return redirect()->route('profile')->with('success', 'Profile updated successfully!');
     }
+
+    public function updateProfilePicture(Request $request)
+    {
+        $request->validate(['profile_picture' => 'required|image|mimes:jpg,jpeg,png,webp|max:2048',]);
+
+        $user = $request->user();
+        $oldPicture = $user->profile_picture;
+
+        $path = $request->file('profile_picture')->store('profile-pictures', 'public');
+
+        $user->profile_picture = $path;
+        $user->save();
+
+        if ($oldPicture) {
+            Storage::disk('public')->delete($oldPicture);
+        }
+    }
+
 }
