@@ -2,6 +2,7 @@
     $editingTask = request('edit');
     $completedCount = $tasks->where('is_completed', true)->count();
     $totalCount = $tasks->count();
+    $currentUser = auth()->user();
 @endphp
 
 <!DOCTYPE html>
@@ -27,33 +28,50 @@
                         To-Do List
                     </h1>
 
-                    @if (auth()->user()->tasks()->exists())
+                    @if ($currentUser->tasks()->exists())
                         <p id="task-counter" class="text-xs sm:text-sm text-slate-400 mt-1">
                             <span data-completed-count class="font-semibold text-slate-200">{{ $completedCount }}</span>
                             of <span data-total-count class="font-semibold text-slate-200">{{ $totalCount }}</span>
                             completed
                         </p>
                     @endif
-                    <div
-                        class="group mt-3 flex flex-col items-start gap-1.5 max-w-full bg-slate-950/60 hover:bg-slate-800/80 border border-slate-800 hover:border-slate-700 rounded-xl p-3 text-left transition-all duration-200">
-                        <a href="{{ route('profile') }}">
-                            <span
-                                class="inline-flex items-center gap-1.5 min-w-0 max-w-full text-sm font-semibold text-indigo-400 group-hover:text-indigo-300 transition-colors">
-                                <x-lucide-user class="h-4 w-4 shrink-0 text-indigo-400/90" />
-                                <span class="truncate">{{ auth()->user()->displayname }}</span>
-                            </span>
 
-                            @if (filled(auth()->user()->bio))
+                    <div
+                        class="group mt-3 flex flex-col gap-2 max-w-full bg-slate-950/60 hover:bg-slate-800/80 border border-slate-800 hover:border-slate-700 rounded-xl p-3 text-left transition-all duration-200">
+                        <a href="{{ route('profile') }}" class="flex items-center gap-3 min-w-0">
+                            <div class="relative h-12 w-12 shrink-0">
+                                @if ($currentUser->profile_picture)
+                                    <img src="{{ asset('storage/' . $currentUser->profile_picture) }}"
+                                        alt="{{ $currentUser->displayname }}'s profile picture"
+                                        class="h-12 w-12 rounded-full object-cover border-2 border-indigo-500/40 shadow-md">
+                                @else
+                                    <div
+                                        class="h-12 w-12 rounded-full bg-slate-800/90 border-2 border-slate-700 flex items-center justify-center">
+                                        <x-lucide-user class="h-5 w-5 text-slate-400" />
+                                    </div>
+                                @endif
+                            </div>
+
+                            <div class="min-w-0 flex-1 space-y-1">
                                 <span
-                                    class="flex items-start gap-1.5 min-w-0 max-w-full text-xs text-slate-400 group-hover:text-slate-300 transition-colors">
-                                    <x-lucide-id-card class="h-4 w-4 shrink-0 text-slate-500 mt-0.5" />
-                                    <span class="line-clamp-2 break-words leading-relaxed">
-                                        {{ auth()->user()->bio }}
-                                    </span>
+                                    class="inline-flex items-center gap-1.5 min-w-0 max-w-full text-sm font-semibold text-indigo-400 group-hover:text-indigo-300 transition-colors">
+                                    <x-lucide-user class="h-4 w-4 shrink-0 text-indigo-400/90" />
+                                    <span class="truncate">{{ $currentUser->displayname }}</span>
                                 </span>
-                            @endif
+
+                                @if (filled($currentUser->bio))
+                                    <span
+                                        class="flex items-start gap-1.5 min-w-0 max-w-full text-xs text-slate-400 group-hover:text-slate-300 transition-colors">
+                                        <x-lucide-id-card class="h-4 w-4 shrink-0 text-slate-500 mt-0.5" />
+                                        <span class="line-clamp-2 break-words leading-relaxed">
+                                            {{ $currentUser->bio }}
+                                        </span>
+                                    </span>
+                                @endif
+                            </div>
                         </a>
-                        <a href="{{ route('profile.public', ['user' => auth()->user()->username]) }}">
+
+                        <a href="{{ route('profile.public', ['user' => $currentUser->username]) }}">
                             <span
                                 class="inline-flex items-center gap-1.5 min-w-0 max-w-full text-sm font-semibold text-indigo-500 hover:text-indigo-300 transition-colors">
                                 <x-lucide-globe class="h-4 w-4 shrink-0 text-indigo-400/90" />
