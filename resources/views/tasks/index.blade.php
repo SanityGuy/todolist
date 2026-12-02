@@ -202,7 +202,7 @@
                                         </span>
                                         @if ($task->notes)
                                             <p
-                                                class="text-xs sm:text-sm text-slate-400 mt-1 font-mono tracking-tight whitespace-pre-line break-words">
+                                                class="text-xs sm:text-sm text-slate-400 font-mono tracking-tight whitespace-pre-line break-words">
                                                 {{ $task->notes }}
                                             </p>
                                         @endif

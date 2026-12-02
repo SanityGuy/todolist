@@ -10,31 +10,32 @@
 </head>
 
 <body
-    class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between py-10 sm:py-14 px-4 antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
+    class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between py-8 sm:py-14 px-4 antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
 
-    <main class="w-full max-w-xl mx-auto">
+    <main class="w-full max-w-lg sm:max-w-3xl mx-auto">
         <div
-            class="bg-slate-900/90 border border-slate-800/90 rounded-2xl shadow-2xl shadow-black/40 overflow-hidden p-5 sm:p-7">
+            class="bg-slate-900/90 border border-slate-800/90 rounded-2xl shadow-2xl shadow-black/40 overflow-hidden p-4 sm:p-7">
 
-            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-6 border-b border-slate-800">
+            <div
+                class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-6 border-b border-slate-800">
                 @if (auth()->check() && auth()->id() === $user->id)
                     <span
-                        class="inline-flex items-center gap-1.5 rounded-xl bg-indigo-500/10 border border-indigo-500/20 px-3 py-1.5 text-xs font-semibold text-indigo-400 cursor-default">
+                        class="self-start sm:self-auto inline-flex items-center gap-1.5 rounded-xl bg-indigo-500/10 border border-indigo-500/20 px-3 py-1.5 text-xs font-semibold text-indigo-400 cursor-default">
                         <x-lucide-eye class="w-3.5 h-3.5 shrink-0" />
                         <span>My Public Profile</span>
                     </span>
                 @else
                     <span
-                        class="inline-flex items-center gap-1.5 rounded-xl bg-slate-800/80 border border-slate-700/70 px-3 py-1.5 text-xs font-semibold text-slate-300 cursor-default">
+                        class="self-start sm:self-auto inline-flex items-center gap-1.5 rounded-xl bg-slate-800/80 border border-slate-700/70 px-3 py-1.5 text-xs font-semibold text-slate-300 cursor-default">
                         <x-lucide-user-check class="w-3.5 h-3.5 shrink-0 text-indigo-400" />
                         <span>Public Profile</span>
                     </span>
                 @endif
 
-                <div class="flex items-center gap-2">
+                <div class="flex flex-wrap items-center gap-2">
                     @if (auth()->check() && auth()->id() === $user->id)
                         <a href="{{ route('profile') }}"
-                            class="inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold text-indigo-400 hover:text-indigo-300 bg-indigo-500/10 hover:bg-indigo-500/15 border border-indigo-500/20 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 active:scale-95 transition-all duration-200">
+                            class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 rounded-xl px-3.5 py-2 sm:py-1.5 text-xs font-semibold text-indigo-400 hover:text-indigo-300 bg-indigo-500/10 hover:bg-indigo-500/15 border border-indigo-500/20 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 active:scale-95 transition-all duration-200">
                             <x-lucide-user-cog class="w-3.5 h-3.5 shrink-0" />
                             <span>Edit Profile</span>
                         </a>
@@ -42,7 +43,7 @@
 
                     @auth
                         <a href="{{ route('tasks.index') }}"
-                            class="inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold text-slate-300 hover:text-indigo-300 bg-slate-950/60 hover:bg-slate-800/80 border border-slate-800 hover:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 active:scale-95 transition-all duration-200">
+                            class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 rounded-xl px-3.5 py-2 sm:py-1.5 text-xs font-semibold text-slate-300 hover:text-indigo-300 bg-slate-950/60 hover:bg-slate-800/80 border border-slate-800 hover:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 active:scale-95 transition-all duration-200">
                             <x-lucide-arrow-left class="w-3.5 h-3.5 shrink-0" />
                             <span>Go to tasks</span>
                         </a>
@@ -50,18 +51,20 @@
                 </div>
             </div>
 
-            <header>
+            <header class="space-y-5">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div class="flex items-center gap-4 min-w-0">
-                        <div class="relative h-20 w-20 shrink-0">
+                    <div class="flex items-center gap-3.5 sm:gap-4 min-w-0">
+                        <div class="relative h-16 w-16 sm:h-20 sm:w-20 shrink-0">
+                            <div class="absolute -inset-1 rounded-full bg-indigo-500/15 blur-sm pointer-events-none">
+                            </div>
                             @if ($user->profile_picture)
                                 <img src="{{ asset('storage/' . $user->profile_picture) }}"
                                     alt="{{ $user->displayname }}'s profile picture"
-                                    class="h-20 w-20 rounded-full object-cover border-2 border-indigo-500/40 shadow-md">
+                                    class="relative h-16 w-16 sm:h-20 sm:w-20 rounded-full object-cover border-2 border-indigo-500/50 shadow-lg">
                             @else
                                 <div
-                                    class="h-20 w-20 rounded-full bg-slate-800/90 border-2 border-slate-700 flex items-center justify-center">
-                                    <x-lucide-user class="h-9 w-9 text-slate-400" />
+                                    class="relative h-16 w-16 sm:h-20 sm:w-20 rounded-full bg-slate-800/90 border-2 border-slate-700 flex items-center justify-center shadow-lg">
+                                    <x-lucide-user class="h-7 w-7 sm:h-9 sm:w-9 text-slate-400" />
                                 </div>
                             @endif
                         </div>
@@ -77,16 +80,16 @@
                     </div>
 
                     <span
-                        class="self-start sm:self-center shrink-0 inline-flex items-center gap-1.5 text-slate-400 bg-slate-950/60 border border-slate-800 px-3 py-1.5 text-xs font-medium rounded-full">
+                        class="self-start sm:self-center shrink-0 inline-flex items-center gap-1.5 text-slate-300 bg-slate-950/70 border border-slate-800 px-3.5 py-1.5 text-xs font-medium rounded-full">
                         <x-lucide-calendar class="w-3.5 h-3.5 text-indigo-400 shrink-0" />
                         <span>Joined {{ $user->created_at->format('F j, Y') }}</span>
                     </span>
                 </div>
 
-                <div class="mt-5 pt-5 border-t border-slate-800/80">
+                <div class="bg-slate-950/60 border border-slate-800/90 rounded-2xl p-4 sm:p-5">
                     <div
-                        class="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
-                        <x-lucide-id-card class="h-3.5 w-3.5 text-slate-500" />
+                        class="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2.5">
+                        <x-lucide-id-card class="h-3.5 w-3.5 text-indigo-400/90" />
                         <span>Bio</span>
                     </div>
 
@@ -103,15 +106,15 @@
             </header>
 
             <div
-                class="mt-6 pt-5 border-t border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                class="mt-6 pt-5 border-t border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
                 @guest
                     <div class="min-w-0">
                         <p class="text-sm font-semibold text-slate-200">Want your own to-do list?</p>
-                        <p class="text-xs text-slate-400 mt-0.5">Create an account to organize tasks and customize your
-                            profile.</p>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Create an account to organize tasks and
+                            customize your profile.</p>
                     </div>
 
-                    <div class="flex items-center gap-2 shrink-0">
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shrink-0">
                         <a href="{{ route('login') }}"
                             class="inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-xl border border-slate-700 hover:border-slate-600 bg-slate-950/70 hover:bg-slate-800 text-xs sm:text-sm font-semibold text-slate-200 active:scale-95 transition-all duration-200">
                             <x-lucide-log-in class="w-4 h-4 text-slate-400" />
@@ -130,7 +133,7 @@
                     </p>
 
                     <a href="{{ route('tasks.index') }}"
-                        class="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-xl border-2 border-indigo-500/80 hover:border-indigo-500 bg-transparent hover:bg-indigo-500 text-xs sm:text-sm font-semibold text-indigo-400 hover:text-slate-950 active:scale-95 transition-all duration-200 shrink-0">
+                        class="inline-flex w-full sm:w-auto items-center justify-center gap-2 h-10 px-4 rounded-xl border-2 border-indigo-500/80 hover:border-indigo-500 bg-transparent hover:bg-indigo-500 text-xs sm:text-sm font-semibold text-indigo-400 hover:text-slate-950 active:scale-95 transition-all duration-200 shrink-0">
                         <x-lucide-list-todo class="w-4 h-4" />
                         <span>Go to tasks</span>
                     </a>
@@ -140,7 +143,7 @@
         </div>
     </main>
 
-    <footer class="w-full max-w-xl mx-auto text-center text-slate-400 pt-6">
+    <footer class="w-full max-w-lg sm:max-w-3xl mx-auto text-center text-slate-400 pt-6">
         <div class="flex flex-wrap justify-center items-center gap-3">
             <a class="inline-flex items-center gap-2 rounded-xl py-2 px-4 bg-slate-900/70 hover:bg-slate-900 border border-slate-800 hover:border-indigo-500/60 text-xs sm:text-sm font-medium text-slate-300 hover:text-indigo-400 active:scale-95 transition-all duration-200"
                 href="https://github.com/SanityGuy/todolist" target="_blank" rel="noopener noreferrer">
