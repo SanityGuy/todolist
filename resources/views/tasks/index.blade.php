@@ -16,78 +16,89 @@
 </head>
 
 <body
-    class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between py-10 sm:py-14 px-4 antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
+    class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between py-8 sm:py-14 px-4 antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
 
-    <main class="w-full max-w-xl mx-auto">
+    <main class="w-full max-w-lg sm:max-w-3xl mx-auto">
         <div
             class="bg-slate-900/90 border border-slate-800/90 rounded-2xl shadow-2xl shadow-black/40 overflow-hidden p-5 sm:p-7">
 
-            <header class="flex items-start justify-between gap-4 pb-6 mb-6 border-b border-slate-800">
-                <div class="min-w-0 flex-1">
-                    <h1 class="text-2xl font-bold tracking-tight text-slate-100">
-                        To-Do List
-                    </h1>
+            <header class="pb-6 mb-6 border-b border-slate-800 space-y-4">
+                <div class="flex items-start justify-between gap-4">
+                    <div class="min-w-0">
+                        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-100">
+                            To-Do List
+                        </h1>
 
-                    @if ($currentUser->tasks()->exists())
-                        <p id="task-counter" class="text-xs sm:text-sm text-slate-400 mt-1">
-                            <span data-completed-count class="font-semibold text-slate-200">{{ $completedCount }}</span>
-                            of <span data-total-count class="font-semibold text-slate-200">{{ $totalCount }}</span>
-                            completed
-                        </p>
-                    @endif
+                        @if ($currentUser->tasks()->exists())
+                            <p id="task-counter" class="text-xs sm:text-sm text-slate-400 mt-1">
+                                <span data-completed-count class="font-semibold text-slate-200">{{ $completedCount }}</span>
+                                of <span data-total-count class="font-semibold text-slate-200">{{ $totalCount }}</span>
+                                completed
+                            </p>
+                        @endif
+                    </div>
+
+                    <form action="{{ route('logout') }}" method="POST" class="shrink-0">
+                        @csrf
+                        <button type="submit" aria-label="Log out" title="Log out"
+                            class="inline-flex items-center justify-center h-10 w-10 rounded-xl border-2 border-rose-500/80 hover:border-rose-500 bg-transparent hover:bg-rose-500 text-rose-500 hover:text-slate-950 focus:outline-none focus:ring-2 focus:ring-rose-500/40 active:scale-95 transition-all duration-200 ease-out cursor-pointer">
+                            <x-lucide-log-out class="h-5 w-5" />
+                        </button>
+                    </form>
+                </div>
+
+                <div
+                    class="group flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-slate-950/60 hover:bg-slate-800/70 border border-slate-800 hover:border-slate-700/80 rounded-2xl p-3.5 sm:p-4 transition-all duration-200">
+                    <div class="flex items-start sm:items-center gap-3.5 min-w-0 flex-1">
+                        <div class="relative h-16 w-16 sm:h-20 sm:w-20 shrink-0">
+                            @if ($currentUser->profile_picture)
+                                <img src="{{ asset('storage/' . $currentUser->profile_picture) }}"
+                                    alt="{{ $currentUser->displayname }}'s profile picture"
+                                    class="h-16 w-16 sm:h-20 sm:w-20 rounded-full object-cover border-2 border-indigo-500/40 shadow-md">
+                            @else
+                                <div
+                                    class="h-16 w-16 sm:h-20 sm:w-20 rounded-full bg-slate-800/90 border-2 border-slate-700 flex items-center justify-center">
+                                    <x-lucide-user class="h-7 w-7 sm:h-8 sm:w-8 text-slate-400" />
+                                </div>
+                            @endif
+                        </div>
+
+                        <div class="min-w-0 flex-1 space-y-1">
+                            <div class="flex items-center gap-1.5 min-w-0">
+                                <x-lucide-user class="h-4 w-4 shrink-0 text-indigo-400" />
+                                <span
+                                    class="text-sm sm:text-base font-semibold text-indigo-400 group-hover:text-indigo-300 truncate transition-colors">
+                                    {{ $currentUser->displayname }}
+                                </span>
+                            </div>
+
+                            @if (filled($currentUser->bio))
+                                <div
+                                    class="flex items-start gap-1.5 min-w-0 text-xs sm:text-sm text-slate-400 group-hover:text-slate-300 transition-colors">
+                                    <x-lucide-id-card class="h-4 w-4 shrink-0 text-slate-500 mt-0.5" />
+                                    <p class="line-clamp-2 break-words leading-relaxed">
+                                        {{ $currentUser->bio }}
+                                    </p>
+                                </div>
+                            @endif
+                        </div>
+                    </div>
 
                     <div
-                        class="group mt-3 flex flex-col gap-2 max-w-full bg-slate-950/60 hover:bg-slate-800/80 border border-slate-800 hover:border-slate-700 rounded-xl p-3 text-left transition-all duration-200">
-                        <a href="{{ route('profile') }}" class="flex items-center gap-3 min-w-0">
-                            <div class="relative h-12 w-12 shrink-0">
-                                @if ($currentUser->profile_picture)
-                                    <img src="{{ asset('storage/' . $currentUser->profile_picture) }}"
-                                        alt="{{ $currentUser->displayname }}'s profile picture"
-                                        class="h-12 w-12 rounded-full object-cover border-2 border-indigo-500/40 shadow-md">
-                                @else
-                                    <div
-                                        class="h-12 w-12 rounded-full bg-slate-800/90 border-2 border-slate-700 flex items-center justify-center">
-                                        <x-lucide-user class="h-5 w-5 text-slate-400" />
-                                    </div>
-                                @endif
-                            </div>
-
-                            <div class="min-w-0 flex-1 space-y-1">
-                                <span
-                                    class="inline-flex items-center gap-1.5 min-w-0 max-w-full text-sm font-semibold text-indigo-400 group-hover:text-indigo-300 transition-colors">
-                                    <x-lucide-user class="h-4 w-4 shrink-0 text-indigo-400/90" />
-                                    <span class="truncate">{{ $currentUser->displayname }}</span>
-                                </span>
-
-                                @if (filled($currentUser->bio))
-                                    <span
-                                        class="flex items-start gap-1.5 min-w-0 max-w-full text-xs text-slate-400 group-hover:text-slate-300 transition-colors">
-                                        <x-lucide-id-card class="h-4 w-4 shrink-0 text-slate-500 mt-0.5" />
-                                        <span class="line-clamp-2 break-words leading-relaxed">
-                                            {{ $currentUser->bio }}
-                                        </span>
-                                    </span>
-                                @endif
-                            </div>
+                        class="flex items-center gap-2 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-800/80 shrink-0">
+                        <a href="{{ route('profile.public', ['user' => $currentUser->username]) }}"
+                            class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 h-9 px-3.5 rounded-xl bg-slate-900/90 hover:bg-slate-700/70 border border-slate-800 hover:border-slate-700 text-xs sm:text-sm font-semibold text-indigo-400 hover:text-indigo-300 active:scale-95 transition-all duration-200">
+                            <x-lucide-globe class="h-4 w-4 shrink-0" />
+                            <span>Profile</span>
                         </a>
 
-                        <a href="{{ route('profile.public', ['user' => $currentUser->username]) }}">
-                            <span
-                                class="inline-flex items-center gap-1.5 min-w-0 max-w-full text-sm font-semibold text-indigo-500 hover:text-indigo-300 transition-colors">
-                                <x-lucide-globe class="h-4 w-4 shrink-0 text-indigo-400/90" />
-                                <span class="truncate">View public profile</span>
-                            </span>
+                        <a href="{{ route('profile') }}"
+                            class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 h-9 px-3.5 rounded-xl bg-slate-900/90 hover:bg-slate-700/70 border border-slate-800 hover:border-slate-700 text-xs sm:text-sm font-semibold text-indigo-400 hover:text-indigo-300 active:scale-95 transition-all duration-200">
+                            <x-lucide-pencil class="h-4 w-4 shrink-0" />
+                            <span>Edit</span>
                         </a>
                     </div>
                 </div>
-
-                <form action="{{ route('logout') }}" method="POST" class="shrink-0">
-                    @csrf
-                    <button type="submit" aria-label="Log out" title="Log out"
-                        class="inline-flex items-center justify-center h-10 w-10 rounded-xl border-2 border-rose-500/80 hover:border-rose-500 bg-transparent hover:bg-rose-500 text-rose-500 hover:text-slate-950 focus:outline-none focus:ring-2 focus:ring-rose-500/40 active:scale-95 transition-all duration-200 ease-out cursor-pointer">
-                        <x-lucide-log-out class="h-5 w-5" />
-                    </button>
-                </form>
             </header>
 
             @if (session('success'))
@@ -156,7 +167,7 @@
                     </label>
                     <textarea id="notes" name="notes" rows="2" maxlength="5000"
                         placeholder="Add some details about this task..."
-                        class="w-full bg-slate-950/80 border-2 border-slate-700/90 rounded-xl px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30 transition-all duration-200 ease-out">{{ old('notes') }}</textarea>
+                        class="w-full bg-slate-950/80 border-2 border-slate-700/90 rounded-xl px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30 transition-all duration-200 ease-out resize-y">{{ old('notes') }}</textarea>
                     @error('notes')
                         <p class="flex items-center gap-1.5 text-rose-400 text-xs sm:text-sm font-medium mt-1.5">
                             <x-lucide-alert-circle class="h-4 w-4 shrink-0" />
@@ -186,11 +197,12 @@
 
                                     <div class="min-w-0 flex-1">
                                         <span data-check-label
-                                            class="block truncate font-medium tracking-tight transition-colors duration-300 ease-out {{ $task->is_completed ? 'line-through text-slate-400' : 'text-slate-100' }}">
+                                            class="block truncate text-sm sm:text-base font-medium tracking-tight transition-colors duration-300 ease-out {{ $task->is_completed ? 'line-through text-slate-400' : 'text-slate-100' }}">
                                             {{ $task->title }}
                                         </span>
                                         @if ($task->notes)
-                                            <p class="text-xs sm:text-sm text-slate-400 mt-1 font-mono tracking-tight">
+                                            <p
+                                                class="text-xs sm:text-sm text-slate-400 mt-1 font-mono tracking-tight whitespace-pre-line break-words">
                                                 {{ $task->notes }}
                                             </p>
                                         @endif
@@ -198,11 +210,11 @@
                                 </button>
                             </form>
 
-                            <div class="flex items-center gap-1.5 shrink-0">
+                            <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
                                 <a href="{{ $editingTask == $task->id ? route('tasks.index') : route('tasks.index', ['edit' => $task->id]) }}"
                                     data-edit-toggle="{{ $task->id }}" data-index-url="{{ route('tasks.index') }}"
                                     aria-label="Edit task" title="Edit task"
-                                    class="inline-flex items-center justify-center h-8 w-8 rounded-lg text-indigo-400 hover:text-indigo-300 hover:bg-indigo-500/15 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 active:scale-95 transition-all duration-200">
+                                    class="inline-flex items-center justify-center h-9 w-9 sm:h-8 sm:w-8 rounded-lg text-indigo-400 hover:text-indigo-300 hover:bg-indigo-500/15 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 active:scale-95 transition-all duration-200">
                                     <x-lucide-pencil class="h-4 w-4" />
                                 </a>
 
@@ -210,7 +222,7 @@
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" aria-label="Delete task" title="Delete task"
-                                        class="inline-flex items-center justify-center h-8 w-8 rounded-lg text-rose-500 hover:text-rose-400 hover:bg-rose-500/15 focus:outline-none focus:ring-2 focus:ring-rose-500/40 active:scale-95 transition-all duration-200 cursor-pointer">
+                                        class="inline-flex items-center justify-center h-9 w-9 sm:h-8 sm:w-8 rounded-lg text-rose-500 hover:text-rose-400 hover:bg-rose-500/15 focus:outline-none focus:ring-2 focus:ring-rose-500/40 active:scale-95 transition-all duration-200 cursor-pointer">
                                         <x-lucide-trash class="h-4 w-4" />
                                     </button>
                                 </form>
@@ -252,7 +264,7 @@
                                             </label>
                                             <textarea id="notes-{{ $task->id }}" name="notes" rows="3" maxlength="5000"
                                                 placeholder="Add some details about this task..."
-                                                class="w-full bg-slate-900/90 border-2 border-slate-600 rounded-xl px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30 transition-all duration-200 ease-out">{{ old('notes', $task->notes) }}</textarea>
+                                                class="w-full bg-slate-900/90 border-2 border-slate-600 rounded-xl px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30 transition-all duration-200 ease-out resize-y">{{ old('notes', $task->notes) }}</textarea>
                                             @error('notes')
                                                 <p
                                                     class="flex items-center gap-1.5 text-rose-400 text-xs sm:text-sm font-medium mt-1.5">
@@ -342,7 +354,7 @@
         </div>
     </main>
 
-    <footer class="w-full max-w-xl mx-auto text-center text-slate-400 pt-6">
+    <footer class="w-full max-w-lg sm:max-w-3xl mx-auto text-center text-slate-400 pt-6">
         <div class="flex flex-wrap justify-center items-center gap-3">
             <a class="inline-flex items-center gap-2 rounded-xl py-2 px-4 bg-slate-900/70 hover:bg-slate-900 border border-slate-800 hover:border-indigo-500/60 text-xs sm:text-sm font-medium text-slate-300 hover:text-indigo-400 active:scale-95 transition-all duration-200"
                 href="https://github.com/SanityGuy/todolist" target="_blank" rel="noopener noreferrer">
